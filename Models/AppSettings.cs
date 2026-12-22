@@ -14,12 +14,15 @@ namespace ScreanX.Models
         public string ImageFormat { get; set; } = "PNG"; // PNG, JPEG, BMP
         public int JpegQuality { get; set; } = 95;
         public string ThemeMode { get; set; } = "Dark"; // Dark, Light
-        public string ColorPalette { get; set; } = "Purple"; // Purple, Teal, Blue, Orange
+        public string ColorPalette { get; set; } = "Winter"; // Winter, Aurora, Emerald, Rose, Purple, Teal, Blue, Orange
+        public string InterfaceStyle { get; set; } = "Material"; // Material, Compact, Minimal
+        public bool EnableWinterSnow { get; set; } = true;
         public bool PlaySound { get; set; } = true;
         public bool OpenEditorAfterCapture { get; set; } = false;
         public bool MinimizeToTray { get; set; } = true;
         public bool StartWithWindows { get; set; } = false;
         public bool StartMinimizedInTray { get; set; } = true;
+        public bool CheckUpdatesOnStartup { get; set; } = true;
         public string RegionHotkey { get; set; } = "PrintScreen";
         public string FullscreenHotkey { get; set; } = "Shift+PrintScreen";
         public string ActiveWindowHotkey { get; set; } = "Alt+PrintScreen";

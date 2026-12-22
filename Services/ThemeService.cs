@@ -30,6 +30,70 @@ namespace ScreanX.Services
 
                 switch (palette.ToLowerInvariant())
                 {
+                    case "winter":
+                        primary = (Color)ColorConverter.ConvertFromString("#8BE9FD");
+                        onPrimary = (Color)ColorConverter.ConvertFromString("#003546");
+                        primaryContainer = (Color)ColorConverter.ConvertFromString("#0E4A6B");
+                        onPrimaryContainer = (Color)ColorConverter.ConvertFromString("#D4F4FF");
+                        secondaryContainer = (Color)ColorConverter.ConvertFromString("#253D52");
+                        onSecondaryContainer = (Color)ColorConverter.ConvertFromString("#CFE6F8");
+                        surface = (Color)ColorConverter.ConvertFromString("#0B131E");
+                        surfaceContainerLowest = (Color)ColorConverter.ConvertFromString("#070D15");
+                        surfaceContainerLow = (Color)ColorConverter.ConvertFromString("#101A28");
+                        surfaceContainer = (Color)ColorConverter.ConvertFromString("#152233");
+                        surfaceContainerHigh = (Color)ColorConverter.ConvertFromString("#1E2D42");
+                        surfaceContainerHighest = (Color)ColorConverter.ConvertFromString("#283952");
+                        outline = (Color)ColorConverter.ConvertFromString("#7B95B0");
+                        outlineVariant = (Color)ColorConverter.ConvertFromString("#304661");
+                        break;
+
+                    case "aurora":
+                        primary = (Color)ColorConverter.ConvertFromString("#6FFFB8");
+                        onPrimary = (Color)ColorConverter.ConvertFromString("#003824");
+                        primaryContainer = (Color)ColorConverter.ConvertFromString("#0C5942");
+                        onPrimaryContainer = (Color)ColorConverter.ConvertFromString("#B8FFE0");
+                        secondaryContainer = (Color)ColorConverter.ConvertFromString("#263F4D");
+                        onSecondaryContainer = (Color)ColorConverter.ConvertFromString("#CCE9F2");
+                        surface = (Color)ColorConverter.ConvertFromString("#0A1418");
+                        surfaceContainerLowest = (Color)ColorConverter.ConvertFromString("#060D10");
+                        surfaceContainerLow = (Color)ColorConverter.ConvertFromString("#0F1C21");
+                        surfaceContainer = (Color)ColorConverter.ConvertFromString("#14242A");
+                        surfaceContainerHigh = (Color)ColorConverter.ConvertFromString("#1D3138");
+                        surfaceContainerHighest = (Color)ColorConverter.ConvertFromString("#273E47");
+                        outline = (Color)ColorConverter.ConvertFromString("#749E99");
+                        outlineVariant = (Color)ColorConverter.ConvertFromString("#2A4847");
+                        break;
+
+                    case "emerald":
+                        primary = (Color)ColorConverter.ConvertFromString("#82E5A8");
+                        onPrimary = (Color)ColorConverter.ConvertFromString("#00391D");
+                        primaryContainer = (Color)ColorConverter.ConvertFromString("#155231");
+                        onPrimaryContainer = (Color)ColorConverter.ConvertFromString("#B9F6CD");
+                        secondaryContainer = (Color)ColorConverter.ConvertFromString("#2E4637");
+                        onSecondaryContainer = (Color)ColorConverter.ConvertFromString("#D0E8D7");
+                        surface = (Color)ColorConverter.ConvertFromString("#0D1510");
+                        surfaceContainerLowest = (Color)ColorConverter.ConvertFromString("#080E0A");
+                        surfaceContainerLow = (Color)ColorConverter.ConvertFromString("#141D17");
+                        surfaceContainer = (Color)ColorConverter.ConvertFromString("#19231C");
+                        surfaceContainerHigh = (Color)ColorConverter.ConvertFromString("#232E27");
+                        surfaceContainerHighest = (Color)ColorConverter.ConvertFromString("#2E3A32");
+                        break;
+
+                    case "rose":
+                        primary = (Color)ColorConverter.ConvertFromString("#FFB1C8");
+                        onPrimary = (Color)ColorConverter.ConvertFromString("#5E1133");
+                        primaryContainer = (Color)ColorConverter.ConvertFromString("#7B2949");
+                        onPrimaryContainer = (Color)ColorConverter.ConvertFromString("#FFD9E2");
+                        secondaryContainer = (Color)ColorConverter.ConvertFromString("#513A42");
+                        onSecondaryContainer = (Color)ColorConverter.ConvertFromString("#F3D9E1");
+                        surface = (Color)ColorConverter.ConvertFromString("#191114");
+                        surfaceContainerLowest = (Color)ColorConverter.ConvertFromString("#120B0E");
+                        surfaceContainerLow = (Color)ColorConverter.ConvertFromString("#21181B");
+                        surfaceContainer = (Color)ColorConverter.ConvertFromString("#261D20");
+                        surfaceContainerHigh = (Color)ColorConverter.ConvertFromString("#31272B");
+                        surfaceContainerHighest = (Color)ColorConverter.ConvertFromString("#3C3135");
+                        break;
+
                     case "teal":
                         primary = (Color)ColorConverter.ConvertFromString("#4CDADA");
                         onPrimary = (Color)ColorConverter.ConvertFromString("#003737");
@@ -102,6 +166,70 @@ namespace ScreanX.Services
 
                 switch (palette.ToLowerInvariant())
                 {
+                    case "winter":
+                        primary = (Color)ColorConverter.ConvertFromString("#0277BD");
+                        onPrimary = Colors.White;
+                        primaryContainer = (Color)ColorConverter.ConvertFromString("#D4F1FF");
+                        onPrimaryContainer = (Color)ColorConverter.ConvertFromString("#00263D");
+                        secondaryContainer = (Color)ColorConverter.ConvertFromString("#DCEEFB");
+                        onSecondaryContainer = (Color)ColorConverter.ConvertFromString("#102A3C");
+                        surface = (Color)ColorConverter.ConvertFromString("#F3F9FF");
+                        surfaceContainerLowest = Colors.White;
+                        surfaceContainerLow = (Color)ColorConverter.ConvertFromString("#EAF3FC");
+                        surfaceContainer = (Color)ColorConverter.ConvertFromString("#E1EEF9");
+                        surfaceContainerHigh = (Color)ColorConverter.ConvertFromString("#D7E7F5");
+                        surfaceContainerHighest = (Color)ColorConverter.ConvertFromString("#CCE0F1");
+                        outline = (Color)ColorConverter.ConvertFromString("#5E7A94");
+                        outlineVariant = (Color)ColorConverter.ConvertFromString("#BDD3E8");
+                        break;
+
+                    case "aurora":
+                        primary = (Color)ColorConverter.ConvertFromString("#00796B");
+                        onPrimary = Colors.White;
+                        primaryContainer = (Color)ColorConverter.ConvertFromString("#C2FBE8");
+                        onPrimaryContainer = (Color)ColorConverter.ConvertFromString("#002B22");
+                        secondaryContainer = (Color)ColorConverter.ConvertFromString("#D6F2EA");
+                        onSecondaryContainer = (Color)ColorConverter.ConvertFromString("#0E2D26");
+                        surface = (Color)ColorConverter.ConvertFromString("#F1FBF8");
+                        surfaceContainerLowest = Colors.White;
+                        surfaceContainerLow = (Color)ColorConverter.ConvertFromString("#E8F6F2");
+                        surfaceContainer = (Color)ColorConverter.ConvertFromString("#DFF0EB");
+                        surfaceContainerHigh = (Color)ColorConverter.ConvertFromString("#D5EAE4");
+                        surfaceContainerHighest = (Color)ColorConverter.ConvertFromString("#CBE3DC");
+                        outline = (Color)ColorConverter.ConvertFromString("#557D75");
+                        outlineVariant = (Color)ColorConverter.ConvertFromString("#B7DBD3");
+                        break;
+
+                    case "emerald":
+                        primary = (Color)ColorConverter.ConvertFromString("#1B6E43");
+                        onPrimary = Colors.White;
+                        primaryContainer = (Color)ColorConverter.ConvertFromString("#C4F7D6");
+                        onPrimaryContainer = (Color)ColorConverter.ConvertFromString("#002110");
+                        secondaryContainer = (Color)ColorConverter.ConvertFromString("#D8EFE0");
+                        onSecondaryContainer = (Color)ColorConverter.ConvertFromString("#11281A");
+                        surface = (Color)ColorConverter.ConvertFromString("#F4FBF6");
+                        surfaceContainerLowest = Colors.White;
+                        surfaceContainerLow = (Color)ColorConverter.ConvertFromString("#ECF5EF");
+                        surfaceContainer = (Color)ColorConverter.ConvertFromString("#E5EFE8");
+                        surfaceContainerHigh = (Color)ColorConverter.ConvertFromString("#DEEAE2");
+                        surfaceContainerHighest = (Color)ColorConverter.ConvertFromString("#D6E3DA");
+                        break;
+
+                    case "rose":
+                        primary = (Color)ColorConverter.ConvertFromString("#9E2A54");
+                        onPrimary = Colors.White;
+                        primaryContainer = (Color)ColorConverter.ConvertFromString("#FFD9E2");
+                        onPrimaryContainer = (Color)ColorConverter.ConvertFromString("#3E001B");
+                        secondaryContainer = (Color)ColorConverter.ConvertFromString("#F5DCE3");
+                        onSecondaryContainer = (Color)ColorConverter.ConvertFromString("#2D141D");
+                        surface = (Color)ColorConverter.ConvertFromString("#FFF8F9");
+                        surfaceContainerLowest = Colors.White;
+                        surfaceContainerLow = (Color)ColorConverter.ConvertFromString("#FAF0F2");
+                        surfaceContainer = (Color)ColorConverter.ConvertFromString("#F4E9EC");
+                        surfaceContainerHigh = (Color)ColorConverter.ConvertFromString("#EEE2E5");
+                        surfaceContainerHighest = (Color)ColorConverter.ConvertFromString("#E7DCE0");
+                        break;
+
                     case "teal":
                         primary = (Color)ColorConverter.ConvertFromString("#006A6A");
                         onPrimary = Colors.White;

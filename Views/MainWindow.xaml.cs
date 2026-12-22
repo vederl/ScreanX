@@ -19,11 +19,14 @@ namespace ScreanX.Views
     {
         private readonly HotkeyService _hotkeyService = new();
         private System.Windows.Forms.NotifyIcon? _notifyIcon;
+        private WinterEffectsService? _winterEffects;
+        private string _latestReleaseUrl = "https://github.com/vederl/ScreanX/releases";
         private bool _isRealExit = false;
 
         public MainWindow()
         {
             InitializeComponent();
+            _winterEffects = new WinterEffectsService(WinterSnowCanvas);
         }
 
         private void Window_Loaded(object sender, RoutedEventArgs e)
@@ -53,6 +56,16 @@ namespace ScreanX.Views
             {
                 // Initial tab entrance animation
                 AnimateTabEntrance(TabCapture, TabCaptureTransform, TabCaptureScale);
+            }
+
+            if (AboutVersionText != null)
+            {
+                AboutVersionText.Text = $"v{UpdateService.GetCurrentVersion()} Material 3";
+            }
+
+            if (SettingsService.Current.CheckUpdatesOnStartup)
+            {
+                _ = CheckForUpdatesUIAsync(silentIfUpToDate: true);
             }
         }
 
@@ -144,13 +157,16 @@ namespace ScreanX.Views
             ThemeLightRadio.IsChecked = !isDark;
             ThemeIconPath.Data = (Geometry)FindResource(isDark ? "IconSun" : "IconMoon");
 
-            PaletteCombo.SelectedIndex = s.ColorPalette.ToLowerInvariant() switch
+            PaletteCombo.SelectedIndex = PaletteToIndex(s.ColorPalette);
+            InterfaceCombo.SelectedIndex = s.InterfaceStyle.ToLowerInvariant() switch
             {
-                "teal" => 1,
-                "blue" => 2,
-                "orange" => 3,
+                "compact" => 1,
+                "minimal" => 2,
                 _ => 0
             };
+            ToggleWinterSnow.IsChecked = s.EnableWinterSnow;
+            ApplyInterfaceStyle(s.InterfaceStyle);
+            ApplyWinterSnow(s.EnableWinterSnow);
 
             FormatCombo.SelectedIndex = s.ImageFormat.ToUpperInvariant() switch
             {
@@ -679,16 +695,34 @@ namespace ScreanX.Views
             }
         }
 
+        private static int PaletteToIndex(string palette) => palette.ToLowerInvariant() switch
+        {
+            "winter" => 0,
+            "aurora" => 1,
+            "emerald" => 2,
+            "rose" => 3,
+            "purple" => 4,
+            "teal" => 5,
+            "blue" => 6,
+            "orange" => 7,
+            _ => 0
+        };
+
         private void PaletteCombo_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             if (PaletteCombo.SelectedIndex >= 0)
             {
                 string pal = PaletteCombo.SelectedIndex switch
                 {
-                    1 => "Teal",
-                    2 => "Blue",
-                    3 => "Orange",
-                    _ => "Purple"
+                    0 => "Winter",
+                    1 => "Aurora",
+                    2 => "Emerald",
+                    3 => "Rose",
+                    4 => "Purple",
+                    5 => "Teal",
+                    6 => "Blue",
+                    7 => "Orange",
+                    _ => "Winter"
                 };
                 ChangePalette(pal);
             }
@@ -699,13 +733,7 @@ namespace ScreanX.Views
             if (sender is Button btn && btn.Tag is string pal)
             {
                 ChangePalette(pal);
-                PaletteCombo.SelectedIndex = pal.ToLowerInvariant() switch
-                {
-                    "teal" => 1,
-                    "blue" => 2,
-                    "orange" => 3,
-                    _ => 0
-                };
+                PaletteCombo.SelectedIndex = PaletteToIndex(pal);
             }
         }
 
@@ -714,6 +742,109 @@ namespace ScreanX.Views
             SettingsService.Current.ColorPalette = palette;
             ThemeService.ApplyTheme(SettingsService.Current.ThemeMode, palette);
             SettingsService.Save();
+        }
+
+        private void InterfaceCombo_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (InterfaceCombo.SelectedIndex < 0) return;
+            string style = InterfaceCombo.SelectedIndex switch
+            {
+                1 => "Compact",
+                2 => "Minimal",
+                _ => "Material"
+            };
+            SettingsService.Current.InterfaceStyle = style;
+            ApplyInterfaceStyle(style);
+            SettingsService.Save();
+        }
+
+        private void LayoutToggle_Click(object sender, RoutedEventArgs e)
+        {
+            string next = SettingsService.Current.InterfaceStyle.ToLowerInvariant() switch
+            {
+                "material" => "Compact",
+                "compact" => "Minimal",
+                _ => "Material"
+            };
+            SettingsService.Current.InterfaceStyle = next;
+            InterfaceCombo.SelectedIndex = next switch
+            {
+                "Compact" => 1,
+                "Minimal" => 2,
+                _ => 0
+            };
+            ApplyInterfaceStyle(next);
+            SettingsService.Save();
+        }
+
+        private void ApplyInterfaceStyle(string style)
+        {
+            if (NavRailColumn == null || CompactTopBar == null || ContentHostGrid == null) return;
+
+            switch (style.ToLowerInvariant())
+            {
+                case "compact":
+                    NavRailColumn.Width = new GridLength(0);
+                    NavRailBorder.Visibility = Visibility.Collapsed;
+                    CompactTopBar.Visibility = Visibility.Visible;
+                    ContentHostGrid.Margin = new Thickness(24, 18, 24, 24);
+                    break;
+                case "minimal":
+                    NavRailColumn.Width = new GridLength(64);
+                    NavRailBorder.Visibility = Visibility.Visible;
+                    CompactTopBar.Visibility = Visibility.Collapsed;
+                    ContentHostGrid.Margin = new Thickness(18, 16, 18, 16);
+                    break;
+                default: // Material
+                    NavRailColumn.Width = new GridLength(80);
+                    NavRailBorder.Visibility = Visibility.Visible;
+                    CompactTopBar.Visibility = Visibility.Collapsed;
+                    ContentHostGrid.Margin = new Thickness(28, 24, 28, 24);
+                    break;
+            }
+        }
+
+        private void CompactNav_Click(object sender, RoutedEventArgs e)
+        {
+            if (sender is not Button btn || btn.Tag is not string tab) return;
+            RadioButton? target = tab switch
+            {
+                "History" => NavHistory,
+                "Tools" => NavTools,
+                "Settings" => NavSettings,
+                "About" => NavAbout,
+                _ => NavCapture
+            };
+            if (target != null)
+            {
+                target.IsChecked = true;
+            }
+        }
+
+        private void SnowToggle_Click(object sender, RoutedEventArgs e)
+        {
+            bool enabled = !SettingsService.Current.EnableWinterSnow;
+            SettingsService.Current.EnableWinterSnow = enabled;
+            ToggleWinterSnow.IsChecked = enabled;
+            ApplyWinterSnow(enabled);
+            SettingsService.Save();
+        }
+
+        private void WinterSnowToggle_Click(object sender, RoutedEventArgs e)
+        {
+            bool enabled = ToggleWinterSnow.IsChecked == true;
+            SettingsService.Current.EnableWinterSnow = enabled;
+            ApplyWinterSnow(enabled);
+            SettingsService.Save();
+        }
+
+        private void ApplyWinterSnow(bool enabled)
+        {
+            _winterEffects?.SetEnabled(enabled);
+            if (SnowIconPath != null)
+            {
+                SnowIconPath.Opacity = enabled ? 1.0 : 0.4;
+            }
         }
 
         private void ThemeRadio_Checked(object sender, RoutedEventArgs e)
@@ -801,9 +932,84 @@ namespace ScreanX.Views
             Focus();
         }
 
+        private async void CheckUpdates_Click(object sender, RoutedEventArgs e)
+        {
+            await CheckForUpdatesUIAsync(silentIfUpToDate: false);
+        }
+
+        private void OpenUpdateRelease_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo
+                {
+                    FileName = _latestReleaseUrl,
+                    UseShellExecute = true
+                });
+            }
+            catch { }
+        }
+
+        private async System.Threading.Tasks.Task CheckForUpdatesUIAsync(bool silentIfUpToDate)
+        {
+            if (CheckUpdatesButton != null) CheckUpdatesButton.IsEnabled = false;
+            if (UpdateStatusText != null && !silentIfUpToDate)
+            {
+                UpdateStatusText.Text = "Проверка обновлений на GitHub...";
+            }
+
+            var result = await UpdateService.CheckForUpdatesAsync();
+
+            if (CheckUpdatesButton != null) CheckUpdatesButton.IsEnabled = true;
+
+            if (result.Error != null)
+            {
+                if (!silentIfUpToDate && UpdateStatusText != null)
+                {
+                    UpdateStatusText.Text = $"Не удалось проверить обновления ({result.Error})";
+                }
+                return;
+            }
+
+            _latestReleaseUrl = result.ReleaseUrl;
+
+            if (result.UpdateAvailable)
+            {
+                if (UpdateStatusText != null)
+                {
+                    UpdateStatusText.Text = $"Доступна новая версия v{result.LatestVersion} (установлена v{result.CurrentVersion})";
+                }
+                if (DownloadUpdateButton != null)
+                {
+                    DownloadUpdateButton.Visibility = Visibility.Visible;
+                }
+                if (silentIfUpToDate)
+                {
+                    var answer = MessageBox.Show(
+                        $"Доступна новая версия ScreanX v{result.LatestVersion} (у вас v{result.CurrentVersion}).\nОткрыть страницу загрузки на GitHub?",
+                        "Обновление ScreanX",
+                        MessageBoxButton.YesNo,
+                        MessageBoxImage.Information);
+                    if (answer == MessageBoxResult.Yes)
+                    {
+                        OpenUpdateRelease_Click(this, new RoutedEventArgs());
+                    }
+                }
+            }
+            else if (UpdateStatusText != null)
+            {
+                UpdateStatusText.Text = $"Установлена актуальная версия v{result.CurrentVersion}";
+                if (DownloadUpdateButton != null)
+                {
+                    DownloadUpdateButton.Visibility = Visibility.Collapsed;
+                }
+            }
+        }
+
         private void ExitApp()
         {
             _isRealExit = true;
+            _winterEffects?.SetEnabled(false);
             _notifyIcon?.Dispose();
             _hotkeyService.Dispose();
             Application.Current.Shutdown();

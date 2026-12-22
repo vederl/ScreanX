@@ -48,7 +48,19 @@
 
                 <!-- Center/Right theme quick switcher -->
                 <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,16,0" WindowChrome.IsHitTestVisibleInChrome="True">
-                    <!-- Color dots -->
+                    <!-- Winter & Color dots -->
+                    <Button Width="20" Height="20" Margin="3,0" Background="#4FC3F7" BorderThickness="0" Cursor="Hand" ToolTip="Зимний (Winter Frost)" Click="Palette_Click" Tag="Winter">
+                        <Button.Template><ControlTemplate TargetType="Button"><Border Background="{TemplateBinding Background}" CornerRadius="10" BorderBrush="#66FFFFFF" BorderThickness="1"/></ControlTemplate></Button.Template>
+                    </Button>
+                    <Button Width="20" Height="20" Margin="3,0" Background="#2EE59D" BorderThickness="0" Cursor="Hand" ToolTip="Северное сияние (Aurora)" Click="Palette_Click" Tag="Aurora">
+                        <Button.Template><ControlTemplate TargetType="Button"><Border Background="{TemplateBinding Background}" CornerRadius="10"/></ControlTemplate></Button.Template>
+                    </Button>
+                    <Button Width="20" Height="20" Margin="3,0" Background="#2E7D52" BorderThickness="0" Cursor="Hand" ToolTip="Хвойный (Emerald)" Click="Palette_Click" Tag="Emerald">
+                        <Button.Template><ControlTemplate TargetType="Button"><Border Background="{TemplateBinding Background}" CornerRadius="10"/></ControlTemplate></Button.Template>
+                    </Button>
+                    <Button Width="20" Height="20" Margin="3,0" Background="#9E2A54" BorderThickness="0" Cursor="Hand" ToolTip="Клюквенный (Rose)" Click="Palette_Click" Tag="Rose">
+                        <Button.Template><ControlTemplate TargetType="Button"><Border Background="{TemplateBinding Background}" CornerRadius="10"/></ControlTemplate></Button.Template>
+                    </Button>
                     <Button Width="20" Height="20" Margin="3,0" Background="#6750A4" BorderThickness="0" Cursor="Hand" ToolTip="Фиолетовый (Purple)" Click="Palette_Click" Tag="Purple">
                         <Button.Template><ControlTemplate TargetType="Button"><Border Background="{TemplateBinding Background}" CornerRadius="10"/></ControlTemplate></Button.Template>
                     </Button>
@@ -62,8 +74,18 @@
                         <Button.Template><ControlTemplate TargetType="Button"><Border Background="{TemplateBinding Background}" CornerRadius="10"/></ControlTemplate></Button.Template>
                     </Button>
 
+                    <!-- Winter Snowfall toggle -->
+                    <Button x:Name="SnowToggleButton" Style="{StaticResource M3.IconButton}" Width="34" Height="34" Margin="8,0,0,0" ToolTip="Зимний снегопад (вкл/выкл)" Click="SnowToggle_Click">
+                        <Path x:Name="SnowIconPath" Data="{StaticResource IconSnowflake}" Fill="{DynamicResource M3.PrimaryBrush}" Width="16" Height="16" Stretch="Uniform"/>
+                    </Button>
+
+                    <!-- Interface Layout switcher -->
+                    <Button x:Name="LayoutToggleButton" Style="{StaticResource M3.IconButton}" Width="34" Height="34" Margin="2,0,0,0" ToolTip="Сменить интерфейс (Material / Compact / Minimal)" Click="LayoutToggle_Click">
+                        <Path Data="{StaticResource IconLayout}" Fill="{DynamicResource M3.OnSurfaceBrush}" Width="15" Height="15" Stretch="Uniform"/>
+                    </Button>
+
                     <!-- Dark / Light mode toggle -->
-                    <Button Style="{StaticResource M3.IconButton}" Width="36" Height="36" Margin="8,0,0,0" ToolTip="Сменить тему (Светлая / Тёмная)" Click="ThemeToggle_Click">
+                    <Button Style="{StaticResource M3.IconButton}" Width="34" Height="34" Margin="2,0,0,0" ToolTip="Сменить тему (Светлая / Тёмная)" Click="ThemeToggle_Click">
                         <Path x:Name="ThemeIconPath" Data="{StaticResource IconSun}" Fill="{DynamicResource M3.OnSurfaceBrush}" Width="16" Height="16" Stretch="Uniform"/>
                     </Button>
                 </StackPanel>
@@ -86,12 +108,12 @@
         <!-- 2. Main Content Grid (Nav Rail + Content Area) -->
         <Grid Grid.Row="1">
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="80"/> <!-- M3 Navigation Rail -->
+                <ColumnDefinition x:Name="NavRailColumn" Width="80"/> <!-- M3 Navigation Rail -->
                 <ColumnDefinition Width="*"/>  <!-- Tabs Content -->
             </Grid.ColumnDefinitions>
 
             <!-- Navigation Rail -->
-            <Border Grid.Column="0" Background="{DynamicResource M3.SurfaceContainerLowBrush}" 
+            <Border x:Name="NavRailBorder" Grid.Column="0" Background="{DynamicResource M3.SurfaceContainerLowBrush}" 
                     BorderBrush="{DynamicResource M3.OutlineVariantBrush}" BorderThickness="0,0,1,0">
                 <Grid>
                     <Grid.RowDefinitions>
@@ -136,8 +158,63 @@
                 </Grid>
             </Border>
 
-            <!-- Content Area (Tabs with Entrance Animations) -->
-            <Grid Grid.Column="1" Margin="28,24">
+            <!-- Right Host: Optional Compact Top Tabs + Tab Content -->
+            <Grid Grid.Column="1">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- Compact Mode Top Navigation Bar -->
+                <Border x:Name="CompactTopBar" Grid.Row="0" Visibility="Collapsed"
+                        Background="{DynamicResource M3.SurfaceContainerLowBrush}"
+                        BorderBrush="{DynamicResource M3.OutlineVariantBrush}" BorderThickness="0,0,0,1"
+                        Padding="20,10">
+                    <Grid>
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <Button Style="{StaticResource M3.TonalButton}" Height="34" Padding="14,0" Margin="0,0,8,0" Tag="Capture" Click="CompactNav_Click">
+                                <StackPanel Orientation="Horizontal">
+                                    <Path Data="{StaticResource IconCamera}" Fill="{DynamicResource M3.OnSecondaryContainerBrush}" Width="14" Height="14" Stretch="Uniform" Margin="0,0,6,0"/>
+                                    <TextBlock Text="Снимок" FontSize="12"/>
+                                </StackPanel>
+                            </Button>
+                            <Button Style="{StaticResource M3.TonalButton}" Height="34" Padding="14,0" Margin="0,0,8,0" Tag="History" Click="CompactNav_Click">
+                                <StackPanel Orientation="Horizontal">
+                                    <Path Data="{StaticResource IconHistory}" Fill="{DynamicResource M3.OnSecondaryContainerBrush}" Width="14" Height="14" Stretch="Uniform" Margin="0,0,6,0"/>
+                                    <TextBlock Text="История" FontSize="12"/>
+                                </StackPanel>
+                            </Button>
+                            <Button Style="{StaticResource M3.TonalButton}" Height="34" Padding="14,0" Margin="0,0,8,0" Tag="Tools" Click="CompactNav_Click">
+                                <StackPanel Orientation="Horizontal">
+                                    <Path Data="{StaticResource IconTools}" Fill="{DynamicResource M3.OnSecondaryContainerBrush}" Width="14" Height="14" Stretch="Uniform" Margin="0,0,6,0"/>
+                                    <TextBlock Text="Утилиты" FontSize="12"/>
+                                </StackPanel>
+                            </Button>
+                            <Button Style="{StaticResource M3.TonalButton}" Height="34" Padding="14,0" Margin="0,0,8,0" Tag="Settings" Click="CompactNav_Click">
+                                <StackPanel Orientation="Horizontal">
+                                    <Path Data="{StaticResource IconSettings}" Fill="{DynamicResource M3.OnSecondaryContainerBrush}" Width="14" Height="14" Stretch="Uniform" Margin="0,0,6,0"/>
+                                    <TextBlock Text="Настройки" FontSize="12"/>
+                                </StackPanel>
+                            </Button>
+                            <Button Style="{StaticResource M3.TonalButton}" Height="34" Padding="14,0" Tag="About" Click="CompactNav_Click">
+                                <StackPanel Orientation="Horizontal">
+                                    <Path Data="{StaticResource IconInfo}" Fill="{DynamicResource M3.OnSecondaryContainerBrush}" Width="14" Height="14" Stretch="Uniform" Margin="0,0,6,0"/>
+                                    <TextBlock Text="Инфо" FontSize="12"/>
+                                </StackPanel>
+                            </Button>
+                        </StackPanel>
+
+                        <Button Style="{StaticResource M3.FilledButton}" Height="34" Padding="14,0" HorizontalAlignment="Right" Click="CaptureRegion_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <Path Data="{StaticResource IconCrop}" Fill="{DynamicResource M3.OnPrimaryBrush}" Width="14" Height="14" Stretch="Uniform" Margin="0,0,6,0"/>
+                                <TextBlock Text="Снимок (PrtScn)" FontSize="12"/>
+                            </StackPanel>
+                        </Button>
+                    </Grid>
+                </Border>
+
+                <!-- Content Area (Tabs with Entrance Animations) -->
+                <Grid x:Name="ContentHostGrid" Grid.Row="1" Margin="28,24">
 
                 <!-- TAB 1: CAPTURE -->
                 <ScrollViewer x:Name="TabCapture" VerticalScrollBarVisibility="Auto" services:SmoothScrollHelper.SmoothScroll="True">
@@ -535,14 +612,35 @@
                                     </StackPanel>
                                 </Grid>
 
-                                <Grid>
+                                <Grid Margin="0,0,0,12">
                                     <TextBlock Text="Цветовая палитра" VerticalAlignment="Center"/>
-                                    <ComboBox x:Name="PaletteCombo" Width="170" HorizontalAlignment="Right" SelectionChanged="PaletteCombo_SelectionChanged">
+                                    <ComboBox x:Name="PaletteCombo" Width="190" HorizontalAlignment="Right" SelectionChanged="PaletteCombo_SelectionChanged">
+                                        <ComboBoxItem Content="Winter (Зимний лёд)"/>
+                                        <ComboBoxItem Content="Aurora (Северное сияние)"/>
+                                        <ComboBoxItem Content="Emerald (Хвоя)"/>
+                                        <ComboBoxItem Content="Rose (Клюква)"/>
                                         <ComboBoxItem Content="Purple (Iris)"/>
                                         <ComboBoxItem Content="Teal (Морской)"/>
                                         <ComboBoxItem Content="Blue (Синий)"/>
                                         <ComboBoxItem Content="Orange (Терракот)"/>
                                     </ComboBox>
+                                </Grid>
+
+                                <Grid Margin="0,0,0,12">
+                                    <TextBlock Text="Стиль интерфейса" VerticalAlignment="Center"/>
+                                    <ComboBox x:Name="InterfaceCombo" Width="190" HorizontalAlignment="Right" SelectionChanged="InterfaceCombo_SelectionChanged">
+                                        <ComboBoxItem Content="Material 3 (Боковая панель)"/>
+                                        <ComboBoxItem Content="Compact (Верхние вкладки)"/>
+                                        <ComboBoxItem Content="Minimal (Узкая панель)"/>
+                                    </ComboBox>
+                                </Grid>
+
+                                <Grid>
+                                    <StackPanel VerticalAlignment="Center">
+                                        <TextBlock Text="Зимний снегопад" FontWeight="SemiBold"/>
+                                        <TextBlock Text="Плавные падающие снежинки поверх интерфейса" FontSize="11" Foreground="{DynamicResource M3.OnSurfaceVariantBrush}"/>
+                                    </StackPanel>
+                                    <CheckBox x:Name="ToggleWinterSnow" Style="{StaticResource M3.Switch}" HorizontalAlignment="Right" Click="WinterSnowToggle_Click"/>
                                 </Grid>
                             </StackPanel>
                         </Border>
@@ -746,7 +844,7 @@
                                         </Border>
                                         <TextBlock Text="ScreanX" FontSize="26" FontWeight="Bold" Foreground="{DynamicResource M3.OnPrimaryContainerBrush}" VerticalAlignment="Center"/>
                                         <Border Background="{DynamicResource M3.SurfaceContainerBrush}" CornerRadius="12" Padding="8,4" Margin="12,0,0,0" VerticalAlignment="Center">
-                                            <TextBlock Text="v1.2 Material 3" FontSize="11" FontWeight="Bold" Foreground="{DynamicResource M3.PrimaryBrush}"/>
+                                            <TextBlock x:Name="AboutVersionText" Text="v1.0.0 Material 3" FontSize="11" FontWeight="Bold" Foreground="{DynamicResource M3.PrimaryBrush}"/>
                                         </Border>
                                     </StackPanel>
                                     <TextBlock Text="Современный, быстрый и функциональный инструмент для создания скриншотов, аннотаций и записи видео с экрана Windows в стиле Google Material Design 3." 
@@ -755,6 +853,25 @@
                                 <Border Grid.Column="1" Width="80" Height="80" CornerRadius="40" Background="{DynamicResource M3.SurfaceContainerBrush}" Opacity="0.35">
                                     <Path Data="{StaticResource IconInfo}" Fill="{DynamicResource M3.PrimaryBrush}" Width="40" Height="40" Stretch="Uniform"/>
                                 </Border>
+                            </Grid>
+                        </Border>
+
+                        <!-- Updates Card -->
+                        <Border Style="{StaticResource M3.ElevatedCard}" Margin="0,0,0,20">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                    <TextBlock Text="Обновления с GitHub" FontSize="16" FontWeight="Bold"/>
+                                    <TextBlock x:Name="UpdateStatusText" Text="Автоматическая проверка новых релизов при запуске"
+                                               FontSize="12" Foreground="{DynamicResource M3.OnSurfaceVariantBrush}" TextWrapping="Wrap" Margin="0,4,12,0"/>
+                                </StackPanel>
+                                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Button x:Name="DownloadUpdateButton" Style="{StaticResource M3.FilledButton}" Content="Открыть релиз" Margin="0,0,8,0" Visibility="Collapsed" Click="OpenUpdateRelease_Click"/>
+                                    <Button x:Name="CheckUpdatesButton" Style="{StaticResource M3.TonalButton}" Content="Проверить обновления" Click="CheckUpdates_Click"/>
+                                </StackPanel>
                             </Grid>
                         </Border>
 
@@ -839,7 +956,11 @@
                     </StackPanel>
                 </ScrollViewer>
 
+                </Grid>
             </Grid>
         </Grid>
+
+        <!-- Winter Snowfall Overlay (non-interactive) -->
+        <Canvas x:Name="WinterSnowCanvas" Grid.RowSpan="2" IsHitTestVisible="False" Panel.ZIndex="99" Visibility="Collapsed"/>
     </Grid>
 </Window>
